@@ -1,0 +1,39 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volVectorField;
+    object      U;
+}
+
+// Units: [mass length time temperature quantity current luminous] -> m/s
+dimensions      [0 1 -1 0 0 0 0]; 
+
+// Set the initial state of fluid inside the pipe at Time = 0
+// Change the numbers inside (X Y Z) to match your flow direction
+internalField   uniform (0 0 0);  
+
+boundaryField
+{
+    inlet
+    {
+        type            fixedValue;
+
+        // CHANGE THIS VALUE: Set your desired fluid injection velocity here
+        // Syntax: (X-speed Y-speed Z-speed) in meters per second
+        value           uniform (1.0 0.0 0.0); 
+    }
+
+    outlet
+    {
+        // zeroGradient lets fluid, eddies, and waves exit naturally
+        type            zeroGradient; 
+    }
+
+    pipe
+    {
+        // noSlip forces fluid velocity directly at the solid wall to absolute zero
+        // This physically simulates friction along your CAD surface boundaries
+        type            noSlip; 
+    }
+}

@@ -1,0 +1,11 @@
+# Ignore dynamic fluid time step directories
+[1-9]*/
+[0-9]*.*[0-9]/
+constant/polyMesh/
+
+# Ignore run tracking logs and parallel processing files
+log.*
+processor*/
+
+# Ignore ParaView visual connection files
+*.foam
